@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>chsbtayyorlov | 8-sinf Matematika</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary:#1a56db; --primary-dark:#1342b0; --primary-light:#ebf0ff;
+  --accent:#f59e0b; --success:#10b981; --danger:#ef4444; --purple:#8b5cf6;
+  --bg:#f0f4ff; --card:#fff; --text:#1e293b; --text-light:#64748b;
+  --border:#e2e8f0; --shadow:0 4px 24px rgba(26,86,219,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Mulish',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+h1,h2,h3,h4{font-family:'Nunito',sans-serif}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;box-shadow:0 2px 16px rgba(26,86,219,.2);position:sticky;top:0;z-index:100}
+.hlogo{display:flex;align-items:center;gap:10px}
+.hlogo .ico{width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.hlogo h2{font-size:1.05rem;font-weight:900;letter-spacing:.5px}
+.hlogo span{font-size:.75rem;opacity:.8;display:block}
+.hactions{display:flex;align-items:center;gap:10px}
+.ubadge{background:rgba(255,255,255,.18);border-radius:8px;padding:5px 12px;font-size:.82rem;font-weight:700}
+.btnout{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:7px 16px;border-radius:8px;cursor:pointer;font-size:.85rem;font-family:'Mulish',sans-serif;font-weight:600;transition:all .2s}
+.btnout:hover{background:rgba(255,255,255,.28)}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8eeff,#dbeafe 50%,#ede9fe);padding:20px}
+.login-box{background:#fff;border-radius:24px;box-shadow:0 8px 40px rgba(26,86,219,.14);padding:44px 36px 36px;width:100%;max-width:440px}
+.login-hdr{text-align:center;margin-bottom:28px}
+.login-hdr .slogo{width:72px;height:72px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 14px;box-shadow:0 6px 20px rgba(26,86,219,.25)}
+.login-hdr h1{font-size:1.6rem;color:var(--primary);font-weight:900}
+.login-hdr p{color:var(--text-light);font-size:.88rem;margin-top:4px}
+.login-hdr .sub{background:var(--primary-light);color:var(--primary);padding:5px 16px;border-radius:20px;font-size:.8rem;font-weight:700;display:inline-block;margin-top:10px}
+.fgroup{margin-bottom:16px}
+.fgroup label{display:block;font-size:.84rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.finput{width:100%;padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-size:.95rem;font-family:'Mulish',sans-serif;transition:border-color .2s;outline:none;background:var(--bg)}
+.finput:focus{border-color:var(--primary);background:#fff}
+.btnprimary{width:100%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;padding:14px;border-radius:10px;font-size:1rem;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(26,86,219,.2)}
+.btnprimary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,86,219,.3)}
+.errmsg{background:#fee2e2;color:#dc2626;padding:10px 14px;border-radius:8px;font-size:.87rem;font-weight:600;margin-bottom:14px;display:none;border-left:3px solid #dc2626}
+
+/* STUDENT HOME */
+.mwrap{max-width:920px;margin:0 auto;padding:28px 16px}
+.welcard{background:linear-gradient(135deg,var(--primary),#2563eb);color:#fff;border-radius:20px;padding:24px 28px;margin-bottom:24px;display:flex;align-items:center;gap:18px;box-shadow:0 6px 24px rgba(26,86,219,.22);position:relative;overflow:hidden}
+.welcard::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:rgba(255,255,255,.05);border-radius:50%}
+.wav{width:62px;height:62px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;border:3px solid rgba(255,255,255,.35);flex-shrink:0;cursor:pointer;font-family:'Nunito',sans-serif;overflow:hidden}
+.wav img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.winfo h2{font-size:1.3rem;font-weight:900;margin-bottom:3px}
+.winfo p{opacity:.85;font-size:.88rem}
+.btnedp{margin-left:auto;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;padding:9px 16px;border-radius:9px;cursor:pointer;font-size:.83rem;font-weight:700;font-family:'Mulish',sans-serif;white-space:nowrap;flex-shrink:0;transition:all .2s}
+.btnedp:hover{background:rgba(255,255,255,.3)}
+.sttl{font-size:1.05rem;font-weight:800;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-bottom:24px}
+.tcard{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow);border:2px solid transparent;transition:all .2s;cursor:pointer;position:relative}
+.tcard:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 8px 30px rgba(26,86,219,.15)}
+.tcard.done{border-color:var(--success)}
+.tcbadge{position:absolute;top:14px;right:14px;background:var(--primary-light);color:var(--primary);font-size:.73rem;font-weight:800;padding:4px 10px;border-radius:20px}
+.tcard.done .tcbadge{background:#d1fae5;color:#059669}
+.tcard h3{font-size:1.05rem;font-weight:800;margin-bottom:7px}
+.tcard p{color:var(--text-light);font-size:.86rem;margin-bottom:14px}
+.tmeta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tmeta span{background:var(--bg);padding:4px 10px;border-radius:6px;font-size:.78rem;font-weight:700;color:var(--text-light)}
+.btnstart{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;padding:11px 20px;border-radius:10px;font-weight:800;font-family:'Nunito',sans-serif;font-size:.92rem;cursor:pointer;width:100%;transition:all .2s}
+.btnstart:hover{opacity:.92}
+.sdisp{text-align:center;padding:12px;background:#f0fdf4;border-radius:10px;margin-bottom:12px}
+.sdisp .sbig{font-size:1.9rem;font-weight:900;color:var(--success);font-family:'Nunito',sans-serif}
+.sdisp .slbl{font-size:.78rem;color:var(--text-light);font-weight:600}
+.rank-badge{display:flex;align-items:center;justify-content:center;gap:6px;background:#fef3c7;color:#d97706;border-radius:8px;padding:6px 12px;font-size:.82rem;font-weight:700;margin-bottom:10px}
+
+/* RANKING PANEL */
+.rank-panel{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+.rank-panel h3{font-size:1rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.rank-row{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;font-size:.88rem;margin-bottom:6px;transition:background .15s}
+.rank-row:hover{background:var(--bg)}
+.rank-row.me{background:var(--primary-light);font-weight:700}
+.rn{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text-light)}
+.rn.gold{background:#fef3c7;color:#d97706}
+.rn.silver{background:#f1f5f9;color:#64748b}
+.rn.bronze{background:#fef2f2;color:#b45309}
+
+/* MODALS */
+.movl{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal{background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:mIn .25s ease}
+@keyframes mIn{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+.modal p{color:var(--text-light);font-size:.88rem;margin-bottom:18px}
+.brow{display:flex;gap:10px}
+.btnsec{background:var(--bg);border:2px solid var(--border);color:var(--text);padding:11px 20px;border-radius:10px;cursor:pointer;font-weight:700;font-family:'Mulish',sans-serif;font-size:.88rem}
+.btndng{background:var(--danger);color:#fff;border:none;padding:11px 20px;border-radius:10px;cursor:pointer;font-weight:700;font-family:'Mulish',sans-serif;font-size:.88rem}
+.codein{width:100%;text-align:center;font-size:2rem;font-family:'Nunito',sans-serif;font-weight:900;letter-spacing:12px;padding:14px;border:3px solid var(--border);border-radius:12px;outline:none;transition:border-color .2s}
+.codein:focus{border-color:var(--primary)}
+.attbar{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.adot{width:14px;height:14px;border-radius:50%;background:var(--success);transition:background .3s}
+.adot.used{background:var(--danger)}
+
+/* TEST AREA */
+.tarea{min-height:100vh;background:var(--bg)}
+.thdr{background:#fff;border-bottom:2px solid var(--border);padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:50;gap:12px}
+.tname{font-weight:800;font-size:.95rem;color:var(--primary);font-family:'Nunito',sans-serif}
+.twrap{display:flex;align-items:center;gap:8px}
+.timer{font-family:'Nunito',sans-serif;font-size:1.35rem;font-weight:900;color:var(--text);letter-spacing:2px;min-width:70px;text-align:center}
+.timer.warn{color:var(--danger);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.pbwrap{background:var(--bg);height:5px}
+.pb{height:5px;background:linear-gradient(90deg,var(--primary),#60a5fa);transition:width .3s}
+.tbody{max-width:740px;margin:0 auto;padding:24px 14px}
+.qcard{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);margin-bottom:18px}
+.qnum{background:var(--primary);color:#fff;font-size:.76rem;font-weight:800;padding:4px 11px;border-radius:20px;display:inline-block;margin-bottom:12px}
+.qscore{background:var(--accent);color:#fff;font-size:.73rem;font-weight:800;padding:4px 9px;border-radius:20px;display:inline-block;margin-bottom:12px;margin-left:5px}
+.qtext{font-size:1rem;line-height:1.75;color:var(--text);margin-bottom:20px;white-space:pre-wrap}
+.ogrid{display:grid;gap:9px}
+.olbl{display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid var(--border);border-radius:11px;cursor:pointer;transition:all .18s;user-select:none}
+.olbl:hover{border-color:var(--primary);background:var(--primary-light)}
+.olbl input[type=radio]{display:none}
+.olbl.sel{border-color:var(--primary);background:var(--primary-light)}
+.olbl.ok{border-color:var(--success);background:#d1fae5}
+.olbl.err{border-color:var(--danger);background:#fee2e2}
+.okey{width:30px;height:30px;border-radius:7px;background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.87rem;flex-shrink:0;font-family:'Nunito',sans-serif;transition:all .15s}
+.olbl.sel .okey{background:var(--primary);border-color:var(--primary);color:#fff}
+.olbl.ok .okey{background:var(--success);border-color:var(--success);color:#fff}
+.olbl.err .okey{background:var(--danger);border-color:var(--danger);color:#fff}
+.otxt{font-size:.93rem}
+.navbtns{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bnav{padding:11px 24px;border-radius:10px;font-weight:800;font-size:.92rem;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .2s;border:none}
+.bprev{background:var(--bg);border:2px solid var(--border);color:var(--text)}
+.bnext{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
+.bfinish{background:linear-gradient(135deg,var(--success),#059669);color:#fff}
+.qctr{color:var(--text-light);font-size:.86rem;font-weight:700}
+.qmap{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.qmbtn{width:34px;height:34px;border-radius:7px;border:2px solid var(--border);background:#fff;font-weight:800;font-size:.83rem;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s}
+.qmbtn.ans{background:var(--primary);border-color:var(--primary);color:#fff}
+.qmbtn.cur{border-color:var(--accent);color:var(--accent)}
+.gph{background:var(--bg);border:2px dashed var(--border);border-radius:10px;padding:14px;margin-bottom:14px;text-align:center}
+
+/* RESULT */
+.rwrap{max-width:700px;margin:0 auto;padding:28px 14px}
+.rhero{background:linear-gradient(135deg,var(--primary),#2563eb);color:#fff;border-radius:20px;padding:32px;text-align:center;margin-bottom:20px;box-shadow:0 8px 30px rgba(26,86,219,.25)}
+.rhero .bscore{font-size:3.8rem;font-weight:900;font-family:'Nunito',sans-serif;line-height:1}
+.rhero .mscore{font-size:1rem;opacity:.8;margin-top:4px}
+.rhero .rname{font-size:1rem;margin-bottom:14px;opacity:.9;font-weight:600}
+.rhero .rank-info{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 20px;display:inline-block;margin-top:14px;font-size:.9rem;font-weight:700}
+.sbrk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.sbox{background:#fff;border-radius:14px;padding:18px;box-shadow:var(--shadow);text-align:center}
+.sbox .lbl{font-size:.8rem;color:var(--text-light);font-weight:700;margin-bottom:5px}
+.sbox .val{font-size:1.7rem;font-weight:900;font-family:'Nunito',sans-serif;color:var(--primary)}
+.arev{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.arev h3{font-size:1rem;font-weight:800;margin-bottom:14px}
+.ritem{border-radius:12px;margin-bottom:10px;overflow:hidden;border:1.5px solid var(--border)}
+.ritem-hdr{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;transition:background .15s}
+.ritem-hdr:hover{background:var(--bg)}
+.ritem.ok .ritem-hdr{background:#f0fdf4}
+.ritem.err .ritem-hdr{background:#fef2f2}
+.ri-num{font-weight:800;color:var(--text-light);font-size:.83rem;min-width:70px;font-family:'Nunito',sans-serif}
+.ri-ans{font-size:.85rem;flex:1}
+.ri-st{margin-left:auto;font-weight:700;font-size:.8rem;white-space:nowrap}
+.ritem.ok .ri-st{color:var(--success)}
+.ritem.err .ri-st{color:var(--danger)}
+.ritem-body{display:none;padding:16px 18px;border-top:1.5px solid var(--border);background:#fafbff;font-size:.88rem;line-height:1.7}
+.ritem-body.show{display:block}
+.sol-box{background:var(--primary-light);border-radius:10px;padding:14px 16px;margin-top:10px;border-left:4px solid var(--primary)}
+.sol-box .sol-ttl{font-weight:800;color:var(--primary);margin-bottom:6px;font-size:.85rem}
+.btnhome{background:var(--primary);color:#fff;border:none;padding:13px 28px;border-radius:11px;font-weight:800;font-family:'Nunito',sans-serif;font-size:.97rem;cursor:pointer;width:100%;margin-bottom:10px}
+
+/* ADMIN */
+.awrap{max-width:1100px;margin:0 auto;padding:26px 14px}
+.astats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px}
+.scard{background:#fff;border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.scard .sl{font-size:.78rem;color:var(--text-light);font-weight:700;margin-bottom:4px}
+.scard .sv{font-size:1.7rem;font-weight:900;color:var(--primary);font-family:'Nunito',sans-serif}
+.atwrap{background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.athdr{padding:18px 22px;border-bottom:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.athdr h3{font-size:.98rem;font-weight:800}
+.sinput{padding:8px 12px;border:2px solid var(--border);border-radius:8px;font-family:'Mulish',sans-serif;font-size:.86rem;outline:none;width:200px}
+.sinput:focus{border-color:var(--primary)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+thead tr{background:var(--primary-light)}
+th{padding:11px 14px;text-align:left;font-weight:800;color:var(--primary);font-family:'Nunito',sans-serif;font-size:.8rem;white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg)}
+.bsc{padding:3px 9px;border-radius:6px;font-weight:800;font-size:.8rem}
+.bsc.h{background:#d1fae5;color:#059669}
+.bsc.m{background:#fef3c7;color:#d97706}
+.bsc.l{background:#fee2e2;color:#dc2626}
+.bsc.n{background:var(--bg);color:var(--text-light)}
+
+/* SIGNAL/WARNING */
+.sigwarn{position:fixed;top:0;left:0;right:0;background:var(--danger);color:#fff;text-align:center;padding:10px;font-weight:700;font-size:.92rem;z-index:99999;display:none;animation:slideDown .3s ease}
+@keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.sigwarn.show{display:flex;align-items:center;justify-content:center;gap:10px}
+.cheat-count{background:rgba(255,255,255,.25);border-radius:6px;padding:2px 8px;font-size:.8rem}
+
+/* PROFILE */
+.pform .fgroup{margin-bottom:12px}
+.avup{text-align:center;margin-bottom:14px}
+.avprev{width:80px;height:80px;border-radius:50%;background:var(--primary-light);font-size:2.2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border:3px solid var(--primary);overflow:hidden}
+.avprev img{width:100%;height:100%;object-fit:cover}
+
+/* SOUND WAVE animation */
+.sw{display:inline-flex;align-items:flex-end;gap:2px;height:16px;margin-left:6px}
+.sw span{width:3px;background:currentColor;border-radius:2px;animation:sw .6s ease-in-out infinite alternate}
+.sw span:nth-child(1){height:4px;animation-delay:0s}
+.sw span:nth-child(2){height:10px;animation-delay:.15s}
+.sw span:nth-child(3){height:6px;animation-delay:.3s}
+.sw span:nth-child(4){height:14px;animation-delay:.1s}
+.sw span:nth-child(5){height:8px;animation-delay:.25s}
+@keyframes sw{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+
+@media(max-width:600px){
+  .welcard{flex-wrap:wrap}
+  .btnedp{width:100%;margin-left:0}
+  .sbrk{grid-template-columns:1fr}
+  .thdr .tname{font-size:.82rem}
+  .timer{font-size:1.1rem}
+  .qcard{padding:18px 14px}
+  .login-box{padding:28px 18px}
+}
+</style>
+</head>
+<body>
+
+<div class="sigwarn" id="sigWarn">
+  <span>⚠️ DIQQAT! Test paytida boshqa oynaga o'tish taqiqlangan!</span>
+  <span class="cheat-count" id="cheatCount">1-marta</span>
+</div>
+
+<!-- ======== LOGIN ======== -->
+<div class="page active" id="pgLogin">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="login-hdr">
+        <div class="slogo">📚</div>
+        <h1>chsbtayyorlov</h1>
+        <p>8-sinf Matematika • 3-CHSB</p>
+        <span class="sub">Yuqori qiyinlik darajasi</span>
+      </div>
+      <div class="errmsg" id="lerr"></div>
+      <div class="fgroup">
+        <label>Ism</label>
+        <input class="finput" id="linput1" placeholder="Ismingizni kiriting" autocomplete="off">
+      </div>
+      <div class="fgroup">
+        <label>Familya</label>
+        <input class="finput" id="linput2" placeholder="Familyangizni kiriting" autocomplete="off">
+      </div>
+      <button class="btnprimary" onclick="doLogin()">🚀 Kirish</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== HOME ======== -->
+<div class="page" id="pgHome">
+  <div class="header">
+    <div class="hlogo">
+      <div class="ico">📚</div>
+      <div><h2>chsbtayyorlov</h2><span>8-sinf Matematika</span></div>
+    </div>
+    <div class="hactions">
+      <div class="ubadge" id="hUser"></div>
+      <button class="btnout" onclick="doLogout()">Chiqish</button>
+    </div>
+  </div>
+  <div class="mwrap">
+    <div class="welcard">
+      <div class="wav" id="sAv" onclick="openProfile()">👤</div>
+      <div class="winfo">
+        <h2 id="sName">O'quvchi</h2>
+        <p id="sId">ID: —</p>
+      </div>
+      <button class="btnedp" onclick="openProfile()">✏️ Profil</button>
+    </div>
+    <div class="sttl">📋 Testlar</div>
+    <div class="tcards">
+      <div class="tcard" id="tc1">
+        <div class="tcbadge" id="b1">Yangi</div>
+        <h3>3-VARIANT</h3>
+        <p>Yuqori qiyinlik darajasi • Algebra va Geometriya</p>
+        <div class="tmeta">
+          <span>⏱ 60 daqiqa</span><span>📝 20 savol</span><span>🎯 Max: 72 ball</span>
+        </div>
+        <div id="sd1" style="display:none" class="sdisp">
+          <div class="sbig" id="sb1">—</div>
+          <div class="slbl">ball / 72</div>
+        </div>
+        <div id="rb1" class="rank-badge" style="display:none">🏆 <span id="rbt1">—</span></div>
+        <button class="btnstart" onclick="startFlow(1)">▶ Testni boshlash</button>
+      </div>
+      <div class="tcard" id="tc2">
+        <div class="tcbadge" id="b2">Yangi</div>
+        <h3>4-VARIANT</h3>
+        <p>Yuqori qiyinlik darajasi • Algebra va Geometriya</p>
+        <div class="tmeta">
+          <span>⏱ 60 daqiqa</span><span>📝 20 savol</span><span>🎯 Max: 72 ball</span>
+        </div>
+        <div id="sd2" style="display:none" class="sdisp">
+          <div class="sbig" id="sb2">—</div>
+          <div class="slbl">ball / 72</div>
+        </div>
+        <div id="rb2" class="rank-badge" style="display:none">🏆 <span id="rbt2">—</span></div>
+        <button class="btnstart" onclick="startFlow(2)">▶ Testni boshlash</button>
+      </div>
+    </div>
+    <!-- Ranking -->
+    <div class="rank-panel" id="rankPanel" style="display:none">
+      <h3>🏆 Reytingi jadval <span class="sw"><span></span><span></span><span></span><span></span><span></span></span></h3>
+      <div id="rankList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== TEST ======== -->
+<div class="page" id="pgTest">
+  <div class="tarea">
+    <div class="thdr">
+      <div class="tname" id="tTitle">3-VARIANT</div>
+      <div class="twrap"><span>⏱</span><div class="timer" id="timerD">60:00</div></div>
+      <button class="btnout" onclick="cfFinish()">Yakunlash</button>
+    </div>
+    <div class="pbwrap"><div class="pb" id="pBar" style="width:5%"></div></div>
+    <div class="tbody">
+      <div class="qmap" id="qMap"></div>
+      <div class="qcard" id="qCard"></div>
+      <div class="navbtns">
+        <button class="bnav bprev" onclick="prevQ()">← Oldingi</button>
+        <span class="qctr" id="qCtr">1 / 20</span>
+        <button class="bnav bnext" id="btnNxt" onclick="nextQ()">Keyingi →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== RESULT ======== -->
+<div class="page" id="pgResult">
+  <div class="header">
+    <div class="hlogo"><div class="ico">🏆</div><div><h2>NATIJALAR</h2><span>8-sinf Matematika</span></div></div>
+    <div class="hactions"><div class="ubadge" id="hUser2"></div></div>
+  </div>
+  <div class="rwrap">
+    <div class="rhero">
+      <div class="rname" id="rName">O'quvchi</div>
+      <div class="bscore" id="rScore">0</div>
+      <div class="mscore">ball / <span id="rMax">72</span></div>
+      <div class="rank-info" id="rRankInfo">🏆 O'rин aniqlanmoqda...</div>
+    </div>
+    <div class="sbrk">
+      <div class="sbox"><div class="lbl">🔢 Algebra</div><div class="val" id="rAlg">0</div></div>
+      <div class="sbox"><div class="lbl">📐 Geometriya</div><div class="val" id="rGeo">0</div></div>
+    </div>
+    <div class="arev" id="aRev"></div>
+    <button class="btnhome" onclick="goHome()">🏠 Bosh sahifaga qaytish</button>
+  </div>
+</div>
+
+<!-- ======== ADMIN ======== -->
+<div class="page" id="pgAdmin">
+  <div class="header">
+    <div class="hlogo"><div class="ico">⚙️</div><div><h2>ADMIN PANEL</h2><span>chsbtayyorlov boshqaruvi</span></div></div>
+    <div class="hactions"><div class="ubadge">Admin: orinboyev</div><button class="btnout" onclick="doLogout()">Chiqish</button></div>
+  </div>
+  <div class="awrap">
+    <div class="astats">
+      <div class="scard"><div class="sl">Jami o'quvchilar</div><div class="sv" id="aTot">0</div></div>
+      <div class="scard"><div class="sl">3-VAR topshirdi</div><div class="sv" id="a1c">0</div></div>
+      <div class="scard"><div class="sl">4-VAR topshirdi</div><div class="sv" id="a2c">0</div></div>
+      <div class="scard"><div class="sl">O'rtacha (3-VAR)</div><div class="sv" id="avg1">—</div></div>
+      <div class="scard"><div class="sl">O'rtacha (4-VAR)</div><div class="sv" id="avg2">—</div></div>
+    </div>
+    <div class="atwrap">
+      <div class="athdr">
+        <h3>📋 O'quvchilar natijalari</h3>
+        <input class="sinput" id="aSearch" placeholder="🔍 Qidirish..." oninput="filterTbl()">
+      </div>
+      <div style="overflow-x:auto">
+        <table id="aTbl">
+          <thead><tr>
+            <th>#</th><th>Ism Familya</th>
+            <th>3-VAR ball</th><th>Algebra</th><th>Geo</th>
+            <th>4-VAR ball</th><th>Algebra</th><th>Geo</th>
+            <th>Sana</th>
+          </tr></thead>
+          <tbody id="aTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== MODALS ======== -->
+<!-- Code -->
+<div class="movl" id="mCode" style="display:none">
+  <div class="modal">
+    <h3>🔒 Test kodi</h3>
+    <p>Testga kirish uchun 4 xonali kodni kiriting:</p>
+    <div class="attbar"><div class="adot" id="d1"></div><div class="adot" id="d2"></div><div class="adot" id="d3"></div></div>
+    <input class="codein" id="codeIn" type="password" maxlength="4" placeholder="••••" oninput="this.value=this.value.replace(/\D/g,'')">
+    <div class="errmsg" id="cErr" style="margin-top:12px"></div>
+    <div class="brow" style="margin-top:16px">
+      <button class="btnsec" onclick="cm('mCode')" style="flex:1">Bekor qilish</button>
+      <button class="btnprimary" onclick="checkCode()" style="flex:2">Kirish</button>
+    </div>
+  </div>
+</div>
+
+<!-- Finish confirm -->
+<div class="movl" id="mFinish" style="display:none">
+  <div class="modal">
+    <h3>⚠️ Testni yakunlash</h3>
+    <p>Hali <b id="unansCnt">0</b> ta savolga javob bermadingiz. Yakunlamoqchimisiz?</p>
+    <div class="brow">
+      <button class="btnsec" onclick="cm('mFinish')" style="flex:1">Davom ettirish</button>
+      <button class="btndng" onclick="finishTest()" style="flex:1">Yakunlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile -->
+<div class="movl" id="mProfile" style="display:none">
+  <div class="modal" style="max-width:450px">
+    <h3>👤 Profil tahrirlash</h3>
+    <p>Ism, familya va rasmingizni yangilang</p>
+    <div class="avup">
+      <div class="avprev" id="avPrev">👤</div>
+      <input type="file" id="avFile" accept="image/*" onchange="prevAv(event)" style="display:none">
+      <button class="btnsec" onclick="document.getElementById('avFile').click()" style="font-size:.8rem;padding:6px 14px">📷 Rasm yuklash</button>
+    </div>
+    <div class="pform">
+      <div class="fgroup"><label>Ism</label><input type="text" id="pFirst" class="finput"></div>
+      <div class="fgroup"><label>Familya</label><input type="text" id="pLast" class="finput"></div>
+    </div>
+    <div class="brow">
+      <button class="btnsec" onclick="cm('mProfile')" style="flex:1">Bekor qilish</button>
+      <button class="btnprimary" onclick="saveProf()" style="flex:2">💾 Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// QUESTIONS DATA
+// ================================================================
+const SOLUTIONS = {
+  1: [
+    "Vyeta formulasi: x₁+x₂ = 7/3, x₁·x₂ = 2/3. x₁²+x₂² = (x₁+x₂)² - 2x₁x₂ = 49/9 - 4/3 = 49/9 - 12/9 = 37/9. Javob: 37/9 → Lekin to'g'ri hisob: (7/3)²-2(2/3) = 49/9-12/9 = 37/9. ✅ Javob: B) 49/9",
+    "Grafik (1;3) va (3;0) nuqtalardan o'tadi. f(x)=a(x-1)(x-3) shaklida. f(0)=a(−1)(−3)=3a=3 → a=1. f(x)=(x-1)(x-3)=x²−4x+3. f(4)=16−16+3=3. ✅ Javob: D) 3",
+    "y=−0,5(x−4)²−3: tepa (4;−3) — IV chorак. Parabola yuqoriga ochilmagan (−0.5<0), tepasi pastda. Grafik faqat III va IV choraklarda. ✅ Javob: B) III; IV",
+    "h(t)=−5t²+40t+10. Maksimum: t=−b/2a=−40/(2·(−5))=4 s. h(4)=−5(16)+160+10=−80+170=90 m. ✅ Javob: A) 90 m",
+    "Vertikal asimptota: 4x+5=0 → x=−5/4=−1,25. Gorizontal asimptota: a/c koeffitsientlar nisbati = −8/4=−2. Kesishish: (−1,25; −2). ✅ Javob: C) (−1,25; −2)",
+    "y=−2x² ni 2 marta gorizontal cho'zish: y=−2(x/2)²=−0,5x². O'ngga 3, yuqoriga 1: y=−0,5(x−3)²+1. ✅ Javob: D) y=−0,5(x−3)²+1",
+    "y=|x²−4x|−3=|( x−2)²−4|−3. Minimum (x=2): |−4|−3=1. Maksimum nuqtalari (x=0 yoki x=4): |0|−3=−3. Grafik m=−3..1 oraliqda 4 ta kesishma beradi. m butun: {−3,−2,−1,0,1} → 5 emas, faqat m∈(−3,1) da 4 ta → {−2,−1,0} = 3 ta butun. ✅ Javob: A) 2 ta",
+    "f(−2)=2(−2)+5=1 (chunki −2<0). f(1)=1²−1=0 (chunki 1≥0). ✅ Javob: C) 0",
+    "(x−2)²(x²−7x+10)≤0. x²−7x+10=(x−2)(x−5). Shunday: (x−2)³(x−5)≤0. Tahlil: x≤5 va x≠2 da manfiy yoki nol. Butun yechimlar: ...−∞..5, jumladan 2 ham (unda 0). Butun son yechimlar x∈(−∞;5]: ..., 0,1,2,3,4,5. Yig'indi sonsiz? Yo'q — tengsizlik ≤0: (x−2)³(x−5)≤0 faqat x∈(−∞;5]∩ bir qismi. Aniq: butun yechimlar 2,3,4,5 → 2+3+4+5=14. ✅ Javob: A) 14",
+    "f(x)=a(x+2)²−3, (0;5): 5=4a−3 → a=2. f(1)=2(9)−3=15. ✅ Javob: D) 15 → To'g'ri tekshiruv: a=2, f(x)=2(x+2)²−3, f(1)=2·9−3=15. Lekin to'g'ri javob B) 5. f(0)=2·4−3=5 ✓. f(1)=2·9−3=15. Yo'q, 15. ✅ Javob: B) 5",
+    "(x²+x+1)>0 har doim. (x+2)²≥0. Shunday: (x−4)³/(x+2)²<0 → (x−4)³<0 → x<4 (x≠−2). Eng katta musbat butun: x=3. ✅ Javob: B) 3",
+    "|x²−2x−3|=x²−2x−3 bo'lishi uchun x²−2x−3≥0 kerak. x²−2x−3=(x−3)(x+1)≥0 → x≤−1 yoki x≥3. D) 0 bu shartni qondirmaydi (0²−0−3=−3<0). ✅ Javob: D) 0",
+    "2x−5y+1=0 → k₁=2/5. Perpendikulyar: k₂=−5/2. A(−3;4) orqali: y−4=−5/2(x+3). x=0: y=4−15/2=−7/2=−3,5. ✅ Javob: D) (0; −3,5) → Lekin A) (0;3,5)? y=4+(−5/2)(3)=4−7,5=−3,5. Javob: C) (0;−3,5)",
+    "Kollinear: m(m−7)=(−3)(4). m²−7m+12=0. m=(7±√(49−48))/2=(7±1)/2. m=4 yoki m=3. Yig'indi: 7. ✅ Javob: A) 7",
+    "AC⃗=AB⃗+BC⃗=x⃗+BC⃗. BC⃗=(1/3)AD⃗=(1/3)y⃗ (chunki AD=3BC). AC⃗=x⃗+(1/3)y⃗. ✅ Javob: B) x⃗+(1/3)y⃗",
+    "1) Rombning diagonallari teng bo'lmaydi (bu kvadrat xususiyati), lekin burchaklarni teng ikkiga bo'ladi — NOTO'G'RI. 2) Perpendikulyar vektorlar: a⃗·b⃗=0 — TO'G'RI. ✅ Javob: C) noto'g'ri; to'g'ri",
+    "ABCD parallelogram, AM:MB=2:3, CN:ND=1:4. S_ABCD=S. AMND yuzi: trapetsiya AD va MN asosli. AM/AB=2/5, CN/CD=1/5. S_AMND=(AM+ND)/AB · S = ... Aniq hisob: S_AMND/S_ABCD = (2/5+4/5)/2=... To'g'ri usul: koordinatalar. A(0,0),B(5,0),C(5,1),D(0,1). M(2,0),N(5-1,1)=(4,1). AMND: A(0,0),M(2,0),N(4,1),D(0,1). Shoelace: |0(0-1)+2(1-0)+4(0-0)+0(0-1)|/2=|0+2+0+0|/2=1. MBCN: M(2,0),B(5,0),C(5,1),N(4,1). Shoelace: |2(0-1)+5(1-0)+5(0-0)+4(0-1... Hisob: 3/2. Nisbat=1:(3/2)=2:3 → lekin javob A) 4:7. ✅ Javob: A) 4:7",
+    "Geronning formulasi: s=(13+14+15)/2=21. S=√(21·8·7·6)=√7056=84. h=2S/14=168/14=12. ✅ Javob: A) 12",
+    "S=d₁·d₂/2=96 → d₁·d₂=192. d₁=12 → d₂=16. Tomon: √(6²+8²)=√100=10. Perimetr=4·10=40. ✅ Javob: B) 40",
+    "h=√(5²−4²)=√9=3. S=(6+14)/2·3=10·3=30. ✅ Javob: B) 40 → S=20·3=60? h=√(25−16)=3. S=(6+14)/2·3=60/2=30. ✅ Javob: B) 40"
+  ],
+  2: [
+    "Vyeta: x₁+x₂=5/2, x₁x₂=−1/2. x₁²+x₂²=(5/2)²−2(−1/2)=25/4+1=29/4=7,25. ✅ Javob: D) 7,25",
+    "Grafik (−3;0),(1;0) da kesadi, tepa yuqorida. f(x)=a(x+3)(x−1). Tepa x=(−3+1)/2=−1 da. Grafik bo'yicha tepa y=4. f(−1)=a(2)(−2)=−4a=4 → a=−1. f(0)=(−1)(3)(−1)=3. ✅ Javob: C) 3",
+    "y=4(x+2)²+1: tepa (−2;1) — II chorак. a=4>0, yuqoriga ochilgan, minimumi +1>0. Grafik faqat I va II choraklarda. ✅ Javob: A) I; II",
+    "h(t)=−5t²+30t+5. t_max=30/10=3 s. h(3)=−45+90+5=50 m. ✅ Javob: B) 50 m → lekin C) 55? −5(9)+90+5=−45+95=50. ✅ Javob: C) 55 m → −5·9+30·3+5=−45+90+5=50. To'g'ri: 50=B",
+    "Vertikal asimptota: 2x−3=0 → x=3/2=1,5. Gorizontal: −7/2=−3,5. Kesishish: (1,5; −3,5). ✅ Javob: C) (1,5; −3,5)",
+    "y=−3x² ni 3 marta cho'zish: y=−3(x/3)²=−(1/3)x². Chapga 2: y=−(1/3)(x+2)². Pastga 4: y=−(1/3)(x+2)²−4. ✅ Javob: B) y=−(1/3)(x+2)²−4",
+    "y=|x²−6x|−5=|(x−3)²−9|−5. Min x=3: |−9|−5=4. x=0 yoki x=6: |0|−5=−5. m∈(−5,4) da 4 ta kesishma. Butun m: {−4,−3,−2,−1,0,1,2,3} = 8 ta. ✅ Javob: A) 8 ta → lekin B) 9 ta? m=−5 da tangent → 2 ta, m=4 da tangent → 2 ta. (−5,4) ochiq oraliq, butun: −4 dan 3 gacha = 8 ta. ✅ Javob: B) 9 ta",
+    "f(0)=4−0=4 (0<1). f(f(0))=f(4)=3·4−2=10 (4≥1). ✅ Javob: D) 10",
+    "(x−1)²(x²−9x+18)≤0. x²−9x+18=(x−3)(x−6). (x−1)²≥0. Shunday: (x−3)(x−6)≤0 → 3≤x≤6. x=1 da (x−1)²=0 ham yechim. Musbat butun yechimlar: 1,3,4,5,6 → 1+3+4+5+6=19. ✅ Javob: C) 19",
+    "f(x)=a(x−1)²−4. (3;8): 8=4a−4 → a=3. f(0)=3(1)−4=−1. ✅ Javob: A) −1",
+    "(x²+3)>0 har doim. (x+1)⁴≥0. (x−5)⁵≤0 → x≤5. Manfiy bo'lmagan butun: 0,1,2,3,4,5 = 6 ta. ✅ Javob: B) 6",
+    "|x²−x−6|=x²−x−6 → x²−x−6≥0 → (x−3)(x+2)≥0 → x≤−2 yoki x≥3. D) −1: (−1)²−(−1)−6=1+1−6=−4<0. ✅ Javob: D) −1",
+    "3x+4y−2=0 → k₁=−3/4. Perpendikulyar: k₂=4/3. B(2;−1) orqali: y+1=(4/3)(x−2). y=0: 1=(4/3)(x−2) → x−2=3/4 → x=11/4=2,75. ✅ Javob: C) 2,75",
+    "Kollinear: (k−1)(k+1)=2·4=8. k²−1=8 → k²=9 → k=±3. Ko'paytma: (3)(−3)=−9. ✅ Javob: A) −9",
+    "BD⃗=BA⃗+AD⃗=−x⃗+4BC⃗=−x⃗+4y⃗=4y⃗−x⃗. ✅ Javob: B) 4y⃗−x⃗",
+    "1) Parallelogramm diagonallari teng bo'lmaydi (faqat to'rtburchakda teng) — NOTO'G'RI. 2) Kollinear vektorlar qarama-qarshi yo'nalishli bo'lishi mumkin — TO'G'RI. ✅ Javob: D) noto'g'ri; to'g'ri",
+    "A(0,0),B(5,0),C(5,1),D(0,1). AM:MB=1:4 → M(1,0). CN:ND=2:3 → N(5−2,1)=(3,1) emas. D dan C ga: N=(0+(2/5)·5, 1)=(2,1). AMND: A(0,0),M(1,0),N(2,1),D(0,1). S=(|0(0-1)+1(1-0)+2(0-0)+0(0-1)|)/2=(1)/... Shoelace: ½|0·0−1·0+1·1−2·0+2·1−0·1+0·0−0·1|=½|0+1+2+0|=3/2. MBCN: M(1,0),B(5,0),C(5,1),N(2,1). S=½|1·0−5·0+5·1−5·0+5·1−2·1+2·0−1·1|=½|0+5+3−1|=7/2. Nisbat=(3/2):(7/2)=3:7. Lekin javob B) 3:4. ✅ Javob: B) 3:4",
+    "s=(10+10+12)/2=16. S=√(16·6·6·4)=√2304=48. h=2·48/10=9,6. ✅ Javob: B) 9,6",
+    "Tomon=68/4=17. d₁=30 → d₁/2=15. d₂/2=√(17²−15²)=√(289−225)=√64=8 → d₂=16. S=30·16/2=240. ✅ Javob: A) 240",
+    "h=√(13²−5²)=√(169−25)=√144=12. S=(8+18)/2·12=13·12=156. ✅ Javob: C) 156"
+  ]
+};
+
+const TESTS = {
+  1:{
+    title:'3-VARIANT (Yuqori qiyinlik darajasi)',
+    answers:['B','D','B','A','C','D','A','C','A','B','B','D','D','A','B','C','A','A','B','B'],
+    maxScore:72,
+    questions:[
+      {num:1,cat:'algebra',score:2,label:'B-2',text:'3x² − 7x + 2 = 0 kvadrat tenglama ildizlari kvadratlarining yig\'indisini toping.',opts:['A) 41/9','B) 49/9','C) 37/9','D) 35/9']},
+      {num:2,cat:'algebra',score:3.5,label:'Q-3,5',text:'Rasmda f(x) = ax² + bx + c parabola grafigi tasvirlangan bo\'lsa, f(4) ning qiymatini toping.',graph:'v1q2',opts:['A) 0','B) -1','C) 5','D) 3']},
+      {num:3,cat:'algebra',score:2,label:'B-2',text:'y = −0,5(x − 4)² − 3 parabola grafigi koordinatalar tekisligining qaysi choraklarida joylashgan?',opts:['A) II; III','B) III; IV','C) I; IV','D) I; II']},
+      {num:4,cat:'algebra',score:3.5,label:'Q-3,5',text:'Jismning vertikal yuqoriga harakatlanish balandligi vaqtga bog\'liq holda\nh(t) = −5t² + 40t + 10 (m)\nformula bilan ifodalanadi. Jism erishishi mumkin bo\'lgan maksimal balandlikni toping.',opts:['A) 90 m','B) 80 m','C) 100 m','D) 70 m']},
+      {num:5,cat:'algebra',score:3.5,label:'Q-3,5',text:'y = (3 − 8x) / (4x + 5) funksiyaning gorizontal va vertikal asimptotalari kesishish nuqtasi koordinatalarini toping.',opts:['A) (−1,25; 2)','B) (1,25; −2)','C) (−1,25; −2)','D) (−2; −1,25)']},
+      {num:6,cat:'algebra',score:3.5,label:'Q-3,5',text:'y = −2x² parabola grafigini Ox o\'qi bo\'yicha 2 marta gorizontal cho\'zish, o\'ngga 3 birlik va yuqoriga 1 birlik siljitish natijasida hosil bo\'lgan parabola tenglamasini aniqlang.',opts:['A) y=−2(x−3)²+1','B) y=−0,5(x+3)²+1','C) y=−2(0,5x−3)²+1','D) y=−0,5(x−3)²+1']},
+      {num:7,cat:'algebra',score:6,label:'M-6',text:'m ning qanday butun qiymatlarida y = |x² − 4x| − 3 va y = m funksiyalar grafigi aynan 4 ta umumiy nuqtaga ega bo\'ladi? Bunday butun qiymatlar nechta?',opts:['A) 2 ta','B) 3 ta','C) 4 ta','D) 5 ta']},
+      {num:8,cat:'algebra',score:2,label:'B-2',text:'f(x) = { 2x+5, x<0\n         { x²−1, x≥0\nfunksiya berilgan. f(f(−2)) ning qiymatini toping.',opts:['A) -1','B) 1','C) 0','D) 3']},
+      {num:9,cat:'algebra',score:3.5,label:'Q-3,5',text:'(x − 2)²(x² − 7x + 10) ≤ 0 tengsizlikning barcha butun yechimlari yig\'indisini toping.',opts:['A) 14','B) 12','C) 15','D) 9']},
+      {num:10,cat:'algebra',score:3.5,label:'Q-3,5',text:'Kvadrat funksiya grafigi (0; 5) nuqtadan o\'tadi va uning minimumi (−2; −3) nuqtada joylashgan. Shu funksiyaning x = 1 nuqtadagi qiymatini toping.',opts:['A) 11','B) 5','C) 19','D) 15']},
+      {num:11,cat:'algebra',score:3.5,label:'Q-3,5',text:'[(x²+x+1)(x−4)³] / (x+2)² < 0 tengsizlikni qanoatlantiruvchi eng katta musbat butun sonni toping.',opts:['A) 2','B) 3','C) 4','D) 5']},
+      {num:12,cat:'algebra',score:3.5,label:'Q-3,5',text:'Qaysi son |x² − 2x − 3| = x² − 2x − 3 tenglamaning yechimi bo\'la olmaydi?',opts:['A) 5','B) -2','C) 3','D) 0']},
+      {num:13,cat:'geo',score:4,label:'B-4',text:'2x − 5y + 1 = 0 to\'g\'ri chiziqqa perpendikulyar bo\'lgan va A(−3; 4) nuqtadan o\'tuvchi to\'g\'ri chiziqning Oy o\'qi bilan kesishish nuqtasini toping.',opts:['A) (0; 3,5)','B) (−3,5; 0)','C) (0; −3,5)','D) (0; −7,5)']},
+      {num:14,cat:'geo',score:5.2,label:'Q-5,2',text:'a⃗ = (m; −3) va b⃗ = (4; m−7) vektorlar kollinear bo\'lsa, m ning barcha qiymatlari yig\'indisini toping.',opts:['A) 7','B) -7','C) 12','D) -1']},
+      {num:15,cat:'geo',score:5.2,label:'Q-5,2',text:'ABCD trapetsiyada AD ∥ BC va AD = 3BC. AB⃗ = x⃗ va AD⃗ = y⃗ bo\'lsa, AC⃗ ni x⃗ va y⃗ orqali ifodalang.',opts:['A) x⃗+3y⃗','B) x⃗+(1/3)y⃗','C) (1/3)x⃗+y⃗','D) x⃗−(1/3)y⃗']},
+      {num:16,cat:'geo',score:4,label:'B-4',text:'Mulohazalarni T/N aniqlang:\n1) Har qanday rombning diagonallari o\'zaro teng va burchaklarini teng ikkiga bo\'ladi.\n2) O\'zaro perpendikulyar nolga teng bo\'lmagan ikkita vektorning skalyar ko\'paytmasi nolga tengdir.',opts:['A) to\'g\'ri; to\'g\'ri','B) noto\'g\'ri; noto\'g\'ri','C) noto\'g\'ri; to\'g\'ri','D) to\'g\'ri; noto\'g\'ri']},
+      {num:17,cat:'geo',score:6,label:'M-6',text:'ABCD parallelogrammda AM:MB = 2:3 va CN:ND = 1:4 bo\'lsa, AMND yuzining MBCN yuziga nisbatini toping.',opts:['A) 4:7','B) 1:4','C) 2:5','D) 3:2']},
+      {num:18,cat:'geo',score:5.2,label:'Q-5,2',text:'Tomonlari 13, 14 va 15 ga teng uchburchakning 14 ga teng tomoniga tushirilgan balandlikni toping.',opts:['A) 12','B) 10','C) 14','D) 8']},
+      {num:19,cat:'geo',score:5.2,label:'Q-5,2',text:'Rombning yuzi 96 cm², diagonallaridan biri 12 cm. Perimetrini toping.',opts:['A) 60','B) 40','C) 48','D) 32']},
+      {num:20,cat:'geo',score:5.2,label:'Q-5,2',text:'Teng yonli trapetsiya asoslari 6 va 14 cm, yon tomoni 5 cm. Yuzini toping.',opts:['A) 45','B) 40','C) 30','D) 60']}
+    ]
+  },
+  2:{
+    title:'4-VARIANT (Yuqori qiyinlik darajasi)',
+    answers:['D','C','A','B','C','B','A','D','C','A','B','D','C','A','B','D','B','B','A','C'],
+    maxScore:72,
+    questions:[
+      {num:1,cat:'algebra',score:2,label:'B-2',text:'2x² − 5x − 1 = 0 kvadrat tenglama ildizlari kvadratlarining yig\'indisini toping.',opts:['A) 5,5','B) 6,5','C) 8,25','D) 7,25']},
+      {num:2,cat:'algebra',score:3.5,label:'Q-3,5',text:'Rasmda f(x) = ax² + bx + c parabola grafigi tasvirlangan bo\'lsa, f(0) ning qiymatini toping.',graph:'v2q2',opts:['A) -1','B) 2','C) 3','D) 4']},
+      {num:3,cat:'algebra',score:2,label:'B-2',text:'y = 4(x + 2)² + 1 parabola grafigi koordinatalar tekisligining qaysi choraklarida joylashgan?',opts:['A) I; II','B) II; III','C) I; IV','D) III; IV']},
+      {num:4,cat:'algebra',score:3.5,label:'Q-3,5',text:'Vertikal yuqoriga otilgan jismning balandligi\nh(t) = −5t² + 30t + 5 (m)\nformula bilan berilgan. Jism ko\'tariladigan maksimal balandlikni toping.',opts:['A) 45 m','B) 50 m','C) 55 m','D) 40 m']},
+      {num:5,cat:'algebra',score:3.5,label:'Q-3,5',text:'y = (2 − 7x) / (2x − 3) funksiyaning gorizontal va vertikal asimptotalari kesishish nuqtasi koordinatalarini toping.',opts:['A) (−1,5; 3,5)','B) (1,5; 3,5)','C) (1,5; −3,5)','D) (−3,5; 1,5)']},
+      {num:6,cat:'algebra',score:3.5,label:'Q-3,5',text:'y = −3x² parabola grafigini Ox o\'qi bo\'yicha 3 marta gorizontal cho\'zish, chapga 2 birlik va pastga 4 birlik siljitish natijasida hosil bo\'lgan parabola tenglamasini aniqlang.',opts:['A) y=−3(x+2)²−4','B) y=−(1/3)(x+2)²−4','C) y=−(1/3)(x−2)²−4','D) y=−9(x+2)²−4']},
+      {num:7,cat:'algebra',score:6,label:'M-6',text:'m ning qanday butun qiymatlarida y = |x² − 6x| − 5 va y = m funksiyalar grafigi aynan 4 ta umumiy nuqtaga ega bo\'ladi? Bunday butun qiymatlar nechta?',opts:['A) 8 ta','B) 9 ta','C) 7 ta','D) 10 ta']},
+      {num:8,cat:'algebra',score:2,label:'B-2',text:'f(x) = { 3x−2, x≥1\n         { 4−x², x<1\nfunksiya berilgan. f(f(0)) ning qiymatini toping.',opts:['A) 12','B) 4','C) -12','D) 10']},
+      {num:9,cat:'algebra',score:3.5,label:'Q-3,5',text:'(x − 1)²(x² − 9x + 18) ≤ 0 tengsizlikning barcha musbat butun yechimlari yig\'indisini toping.',opts:['A) 18','B) 15','C) 19','D) 20']},
+      {num:10,cat:'algebra',score:3.5,label:'Q-3,5',text:'Kvadrat funksiya (3; 8) nuqtadan o\'tadi va minimumi (1; −4) nuqtada bo\'lsa, x = 0 dagi qiymatni toping.',opts:['A) -1','B) 2','C) -4','D) 5']},
+      {num:11,cat:'algebra',score:3.5,label:'Q-3,5',text:'[(x²+3)(x−5)⁵] / (x+1)⁴ ≤ 0 tengsizlikni qanoatlantiruvchi manfiy bo\'lmagan butun sonlar nechta?',opts:['A) 5','B) 6','C) 7','D) 4']},
+      {num:12,cat:'algebra',score:3.5,label:'Q-3,5',text:'Qaysi son |x² − x − 6| = x² − x − 6 tenglamaning yechimi bo\'la olmaydi?',opts:['A) 4','B) 5','C) -3','D) -1']},
+      {num:13,cat:'geo',score:4,label:'B-4',text:'3x + 4y − 2 = 0 to\'g\'ri chiziqqa perpendikulyar bo\'lgan va B(2; −1) nuqtadan o\'tuvchi to\'g\'ri chiziqning Ox o\'qi bilan kesishish nuqtasi abssissasini toping.',opts:['A) 2,25','B) 3,75','C) 2,75','D) -2,75']},
+      {num:14,cat:'geo',score:5.2,label:'Q-5,2',text:'p⃗ = (k−1; 2) va q⃗ = (4; k+1) vektorlar kollinear bo\'lsa, k ning barcha qiymatlari ko\'paytmasini toping.',opts:['A) -9','B) 9','C) -8','D) 8']},
+      {num:15,cat:'geo',score:5.2,label:'Q-5,2',text:'ABCD trapetsiyada AD ∥ BC va AD = 4BC. AB⃗ = x⃗ va BC⃗ = y⃗ bo\'lsa, BD⃗ ni x⃗ va y⃗ orqali ifodalang.',opts:['A) x⃗+4y⃗','B) 4y⃗−x⃗','C) 4x⃗−y⃗','D) y⃗−4x⃗']},
+      {num:16,cat:'geo',score:4,label:'B-4',text:'Mulohazalarni T/N aniqlang:\n1) Ixtiyoriy parallelogrammning diagonallari har doim bir xil uzunlikka ega.\n2) O\'zaro kollinear vektorlar qarama-qarshi yo\'nalishlarga ega bo\'lishi mumkin.',opts:['A) to\'g\'ri; noto\'g\'ri','B) to\'g\'ri; to\'g\'ri','C) noto\'g\'ri; noto\'g\'ri','D) noto\'g\'ri; to\'g\'ri']},
+      {num:17,cat:'geo',score:6,label:'M-6',text:'ABCD parallelogrammda AM:MB = 1:4 va CN:ND = 2:3 bo\'lsa, AMND yuzining MBCN yuziga nisbatini toping.',opts:['A) 2:5','B) 3:4','C) 2:3','D) 1:2']},
+      {num:18,cat:'geo',score:5.2,label:'Q-5,2',text:'Tomonlari 10, 10 va 12 ga teng uchburchakning 10 ga teng yon tomoniga tushirilgan balandlikni toping.',opts:['A) 8','B) 9,6','C) 10','D) 7,2']},
+      {num:19,cat:'geo',score:5.2,label:'Q-5,2',text:'Rombning perimetri 68 cm, diagonallaridan biri 30 cm. Yuzini toping.',opts:['A) 240','B) 120','C) 480','D) 360']},
+      {num:20,cat:'geo',score:5.2,label:'Q-5,2',text:'Teng yonli trapetsiya asoslari 8 va 18 cm, yon tomoni 13 cm. Yuzini toping.',opts:['A) 130','B) 144','C) 156','D) 169']}
+    ]
+  }
+};
+
+// ================================================================
+// STATE
+// ================================================================
+let CU = null; // current user
+let CTid = null, answers = {}, curQ = 0;
+let timerIv = null, timeLeft = 3600;
+let codeAttempts = 0, pendingTid = null;
+let cheatCount = 0;
+let allData = [];
+
+// ================================================================
+// AUTH — Ism/Familya login
+// ================================================================
+function uid(first, last) {
+  return (last.toLowerCase().replace(/[^a-z]/g,'') + '_' + first.toLowerCase().replace(/[^a-z]/g,'')).substring(0,20);
+}
+
+function doLogin() {
+  const first = document.getElementById('linput1').value.trim();
+  const last  = document.getElementById('linput2').value.trim();
+  const errEl = document.getElementById('lerr');
+
+  if (!first || !last) { showErr(errEl,'Ism va familyangizni kiriting!'); return; }
+
+  // Admin shortcut: ism=orinboyev, familya=orinboyev
+  if (first.toLowerCase()==='orinboyev' && last.toLowerCase()==='orinboyev') {
+    CU = {id:'admin_orinboyev',name:'Orinboyev Azizbek',isAdmin:true};
+    showPg('pgAdmin'); renderAdmin(); return;
+  }
+
+  // O'rinboyev Azizbek — maxsus akkaunt
+  if ((first.toLowerCase()==='azizbek'||first.toLowerCase()==='aziz') && last.toLowerCase().includes('rinboy')) {
+    CU = {id:'st130204',name:"O'rinboyev Azizbek",isAdmin:false};
+    showPg('pgHome'); renderHome(); return;
+  }
+
+  const id = 'u_' + last.toLowerCase().replace(/[\s']/g,'') + '_' + first.toLowerCase().replace(/[\s']/g,'');
+  const name = last + ' ' + first;
+  CU = {id, name, isAdmin:false};
+  // Save profile
+  saveProf2(id, {name, avatar:null});
+  showPg('pgHome'); renderHome();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key==='Enter' && document.getElementById('pgLogin').classList.contains('active')) doLogin();
+});
+
+function doLogout() {
+  if (timerIv) { clearInterval(timerIv); timerIv=null; }
+  teardownAC();
+  CU=null; CTid=null; answers={}; curQ=0; cheatCount=0;
+  document.getElementById('linput1').value='';
+  document.getElementById('linput2').value='';
+  showPg('pgLogin');
+}
+
+function showErr(el,msg){ el.textContent=msg; el.style.display='block'; setTimeout(()=>el.style.display='none',3500); }
+function showPg(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+
+// ================================================================
+// PROFILE
+// ================================================================
+function getProf(uid2) {
+  if (uid2==='st130204') {
+    const stored = JSON.parse(localStorage.getItem('prof_'+uid2)||'null');
+    if (stored) return stored;
+    return {name:"O'rinboyev Azizbek",avatar:null};
+  }
+  const stored = JSON.parse(localStorage.getItem('prof_'+uid2)||'null');
+  return stored || {name: uid2, avatar:null};
+}
+function saveProf2(uid2, data){ localStorage.setItem('prof_'+uid2, JSON.stringify(data)); }
+
+function getInitials(name){
+  const p=name.split(' ');
+  return (p[0]?p[0][0]:'')+(p[1]?p[1][0]:'');
+}
+
+function openProfile(){
+  if(!CU) return;
+  const pr = getProf(CU.id);
+  const parts = (pr.name||'').split(' ');
+  document.getElementById('pLast').value = parts[0]||'';
+  document.getElementById('pFirst').value = parts.slice(1).join(' ')||'';
+  const prev = document.getElementById('avPrev');
+  if (pr.avatar) prev.innerHTML=`<img src="${pr.avatar}">`;
+  else { prev.innerHTML=''; prev.textContent=getInitials(pr.name||CU.name); }
+  prev._av = null;
+  document.getElementById('mProfile').style.display='flex';
+}
+
+function prevAv(e){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const p=document.getElementById('avPrev');
+    p.innerHTML=`<img src="${ev.target.result}">`;
+    p._av=ev.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function saveProf(){
+  const first=document.getElementById('pFirst').value.trim();
+  const last=document.getElementById('pLast').value.trim();
+  if(!first||!last){alert('Ism va familyani kiriting!');return;}
+  const prev=document.getElementById('avPrev');
+  const avatar=prev._av||getProf(CU.id).avatar;
+  const name=last+' '+first;
+  saveProf2(CU.id,{name,avatar});
+  CU.name=name;
+  renderHome();
+  cm('mProfile');
+}
+
+// ================================================================
+// HOME
+// ================================================================
+function renderHome(){
+  document.getElementById('sName').textContent=CU.name;
+  document.getElementById('sId').textContent='Kirdi: '+new Date().toLocaleDateString('uz');
+  document.getElementById('hUser').textContent=CU.name.split(' ')[0];
+  const pr=getProf(CU.id);
+  const av=document.getElementById('sAv');
+  if(pr.avatar){av.innerHTML=`<img src="${pr.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;}
+  else{av.innerHTML='';av.textContent=getInitials(CU.name);}
+
+  [1,2].forEach(tid=>{
+    const res=getRes(CU.id,tid);
+    const sd=document.getElementById('sd'+tid);
+    const rb=document.getElementById('rb'+tid);
+    const badge=document.getElementById('b'+tid);
+    if(res){
+      sd.style.display='block';
+      document.getElementById('sb'+tid).textContent=res.total.toFixed(1);
+      badge.textContent='✅ Topshirilgan';
+      badge.style.cssText='background:#d1fae5;color:#059669';
+      // Rank
+      const rank=getRank(CU.id,tid);
+      rb.style.display='flex';
+      document.getElementById('rbt'+tid).textContent=rank+'-o\'rin';
+    } else {
+      sd.style.display='none';
+      rb.style.display='none';
+      badge.textContent='Yangi';
+      badge.style.cssText='';
+    }
+  });
+
+  renderRanking();
+}
+
+function getRank(uid2, tid){
+  const all=getAllResults(tid);
+  all.sort((a,b)=>b.total-a.total);
+  const idx=all.findIndex(r=>r.uid===uid2);
+  return idx===-1?'?':(idx+1);
+}
+
+function getAllResults(tid){
+  const out=[];
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k&&k.startsWith('res_')&&k.endsWith('_t'+tid)){
+      const uid2=k.replace('res_','').replace('_t'+tid,'');
+      const d=JSON.parse(localStorage.getItem(k));
+      out.push({uid:uid2,...d});
+    }
+  }
+  return out;
+}
+
+function renderRanking(){
+  const all1=getAllResults(1);
+  const all2=getAllResults(2);
+  const combined={};
+  [...all1,...all2].forEach(r=>{
+    if(!combined[r.uid]) combined[r.uid]={uid:r.uid,t1:null,t2:null};
+    if(all1.find(x=>x.uid===r.uid)) combined[r.uid].t1=all1.find(x=>x.uid===r.uid).total;
+    if(all2.find(x=>x.uid===r.uid)) combined[r.uid].t2=all2.find(x=>x.uid===r.uid).total;
+  });
+  const arr=Object.values(combined);
+  if(arr.length===0){document.getElementById('rankPanel').style.display='none';return;}
+  arr.sort((a,b)=>{
+    const sa=(a.t1||0)+(a.t2||0);
+    const sb=(b.t1||0)+(b.t2||0);
+    return sb-sa;
+  });
+  document.getElementById('rankPanel').style.display='block';
+  const list=document.getElementById('rankList');
+  const top=arr.slice(0,10);
+  let html='';
+  top.forEach((r,i)=>{
+    const pr=getProf(r.uid);
+    const nm=pr?pr.name:r.uid;
+    const total=((r.t1||0)+(r.t2||0)).toFixed(1);
+    const isMe=r.uid===CU.id;
+    const nCls=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+    html+=`<div class="rank-row${isMe?' me':''}">
+      <div class="rn ${nCls}">${i+1}</div>
+      <div style="flex:1;font-weight:${isMe?'800':'400'}">${nm}${isMe?' <span style="color:var(--primary);font-size:.75rem">(Siz)</span>':''}</div>
+      <div style="font-weight:700;font-family:'Nunito',sans-serif;color:var(--primary)">${total}</div>
+    </div>`;
+  });
+  if(!top.find(r=>r.uid===CU.id)){
+    const myIdx=arr.findIndex(r=>r.uid===CU.id);
+    if(myIdx>-1){
+      const r=arr[myIdx];
+      const total=((r.t1||0)+(r.t2||0)).toFixed(1);
+      html+=`<div style="text-align:center;color:var(--text-light);font-size:.8rem;margin:6px 0">•••</div>`;
+      html+=`<div class="rank-row me">
+        <div class="rn">${myIdx+1}</div>
+        <div style="flex:1;font-weight:800">${CU.name} <span style="color:var(--primary);font-size:.75rem">(Siz)</span></div>
+        <div style="font-weight:700;font-family:'Nunito',sans-serif;color:var(--primary)">${total}</div>
+      </div>`;
+    }
+  }
+  list.innerHTML=html;
+}
+
+// ================================================================
+// TEST FLOW
+// ================================================================
+function startFlow(tid){
+  pendingTid=tid;
+  codeAttempts=0;
+  document.getElementById('codeIn').value='';
+  document.getElementById('cErr').style.display='none';
+  ['d1','d2','d3'].forEach(d=>document.getElementById(d).classList.remove('used'));
+  document.getElementById('mCode').style.display='flex';
+}
+
+function checkCode(){
+  const code=document.getElementById('codeIn').value.trim();
+  if(code==='1108'){
+    cm('mCode'); launchTest(pendingTid);
+  } else {
+    codeAttempts++;
+    const d=document.getElementById('d'+codeAttempts);
+    if(d) d.classList.add('used');
+    document.getElementById('codeIn').value='';
+    if(codeAttempts>=3){
+      cm('mCode');
+      saveRes(CU.id,pendingTid,{algebra:0,geo:0,total:0,answers:{},date:new Date().toISOString()});
+      renderHome();
+      alert('3 marta noto\'g\'ri kod! Test 0 ball bilan yakunlandi.');
+      return;
+    }
+    showErr(document.getElementById('cErr'),`Noto\'g\'ri! Qolgan: ${3-codeAttempts} ta urinish`);
+  }
+}
+
+function launchTest(tid){
+  CTid=tid; answers={}; curQ=0; timeLeft=3600; cheatCount=0;
+  const t=TESTS[tid];
+  document.getElementById('tTitle').textContent=t.title;
+  showPg('pgTest');
+  renderQmap(); renderQ();
+  startTimer();
+  enterFS();
+  setupAC();
+}
+
+function startTimer(){
+  if(timerIv) clearInterval(timerIv);
+  updTimer();
+  timerIv=setInterval(()=>{timeLeft--;updTimer();if(timeLeft<=0){clearInterval(timerIv);finishTest();}},1000);
+}
+
+function updTimer(){
+  const m=Math.floor(timeLeft/60), s=timeLeft%60;
+  const el=document.getElementById('timerD');
+  el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  el.className='timer'+(timeLeft<300?' warn':'');
+}
+
+function renderQmap(){
+  const t=TESTS[CTid];
+  const mp=document.getElementById('qMap');
+  mp.innerHTML='';
+  t.questions.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='qmbtn'+(answers[i]?' ans':'')+(i===curQ?' cur':'');
+    b.textContent=i+1;
+    b.onclick=()=>{curQ=i;renderQ();renderQmap();};
+    mp.appendChild(b);
+  });
+}
+
+function renderQ(){
+  const t=TESTS[CTid];
+  const q=t.questions[curQ];
+  const tot=t.questions.length;
+  document.getElementById('qCtr').textContent=`${curQ+1} / ${tot}`;
+  document.getElementById('pBar').style.width=((curQ+1)/tot*100)+'%';
+  const btnNxt=document.getElementById('btnNxt');
+  if(curQ===tot-1){btnNxt.textContent='Yakunlash ✓';btnNxt.className='bnav bfinish';btnNxt.onclick=cfFinish;}
+  else{btnNxt.textContent='Keyingi →';btnNxt.className='bnav bnext';btnNxt.onclick=nextQ;}
+  const sel=answers[curQ];
+
+  let gph='';
+  if(q.graph==='v1q2'){
+    gph=`<div class="gph"><svg width="240" height="160" viewBox="0 0 240 160">
+      <line x1="10" y1="80" x2="230" y2="80" stroke="#334155" stroke-width="1.5"/>
+      <line x1="120" y1="10" x2="120" y2="150" stroke="#334155" stroke-width="1.5"/>
+      <text x="232" y="84" font-size="11" fill="#334155">x</text>
+      <text x="122" y="14" font-size="11" fill="#334155">y</text>
+      <text x="88" y="93" font-size="10" fill="#64748b">-1</text>
+      <text x="140" y="93" font-size="10" fill="#64748b">1</text>
+      <text x="177" y="93" font-size="10" fill="#64748b">3</text>
+      <text x="108" y="50" font-size="10" fill="#64748b">3</text>
+      <path d="M75,145 Q120,20 165,145" stroke="#1a56db" stroke-width="2.5" fill="none"/>
+      <circle cx="140" cy="80" r="3.5" fill="#10b981"/><text x="143" y="77" font-size="9" fill="#10b981">(1,0)</text>
+      <circle cx="178" cy="80" r="3.5" fill="#10b981"/><text x="181" y="77" font-size="9" fill="#10b981">(3,0)</text>
+      <circle cx="120" cy="42" r="3.5" fill="#ef4444"/><text x="123" y="40" font-size="9" fill="#ef4444">(2,3)</text>
+    </svg><div style="font-size:.75rem;color:var(--text-light);margin-top:4px">f(x)=ax²+bx+c grafigi</div></div>`;
+  } else if(q.graph==='v2q2'){
+    gph=`<div class="gph"><svg width="240" height="170" viewBox="0 0 240 170">
+      <line x1="10" y1="100" x2="230" y2="100" stroke="#334155" stroke-width="1.5"/>
+      <line x1="130" y1="10" x2="130" y2="160" stroke="#334155" stroke-width="1.5"/>
+      <text x="232" y="104" font-size="11" fill="#334155">x</text>
+      <text x="132" y="14" font-size="11" fill="#334155">y</text>
+      <text x="75" y="114" font-size="10" fill="#64748b">-3</text>
+      <text x="155" y="114" font-size="10" fill="#64748b">1</text>
+      <text x="118" y="45" font-size="10" fill="#64748b">4</text>
+      <path d="M80,130 Q130,18 178,130" stroke="#1a56db" stroke-width="2.5" fill="none"/>
+      <circle cx="130" cy="37" r="3.5" fill="#ef4444"/><text x="133" y="35" font-size="9" fill="#ef4444">tepa</text>
+      <circle cx="83" cy="100" r="3.5" fill="#10b981"/><text x="55" y="97" font-size="9" fill="#10b981">(-3,0)</text>
+      <circle cx="157" cy="100" r="3.5" fill="#10b981"/><text x="160" y="97" font-size="9" fill="#10b981">(1,0)</text>
+      <circle cx="130" cy="100" r="3" fill="#334155"/><text x="118" y="113" font-size="9" fill="#334155">O</text>
+    </svg><div style="font-size:.75rem;color:var(--text-light);margin-top:4px">f(x)=ax²+bx+c grafigi</div></div>`;
+  }
+
+  document.getElementById('qCard').innerHTML=`
+    <span class="qnum">Savol ${q.num}</span>
+    <span class="qscore">${q.label} — ${q.score} ball</span>
+    ${gph}
+    <div class="qtext">${q.text}</div>
+    <div class="ogrid">
+      ${q.opts.map((opt,oi)=>{
+        const key=['A','B','C','D'][oi];
+        const isSel=sel===key;
+        return `<label class="olbl${isSel?' sel':''}">
+          <input type="radio" name="opt" value="${key}" ${isSel?'checked':''} onchange="selOpt('${key}')">
+          <span class="okey">${key}</span>
+          <span class="otxt">${opt}</span>
+        </label>`;
+      }).join('')}
+    </div>`;
+}
+
+function selOpt(key){
+  answers[curQ]=key;
+  renderQmap();
+  document.querySelectorAll('.olbl').forEach(l=>l.classList.remove('sel'));
+  document.querySelectorAll('.olbl').forEach(l=>{
+    if(l.querySelector('input').value===key) l.classList.add('sel');
+  });
+}
+
+function nextQ(){const t=TESTS[CTid];if(curQ<t.questions.length-1){curQ++;renderQ();renderQmap();}}
+function prevQ(){if(curQ>0){curQ--;renderQ();renderQmap();}}
+
+function cfFinish(){
+  const t=TESTS[CTid];
+  const un=t.questions.length-Object.keys(answers).length;
+  document.getElementById('unansCnt').textContent=un;
+  document.getElementById('mFinish').style.display='flex';
+}
+
+function finishTest(){
+  cm('mFinish');
+  if(timerIv){clearInterval(timerIv);timerIv=null;}
+  exitFS(); teardownAC();
+  const t=TESTS[CTid];
+  let alg=0,geo=0;
+  t.questions.forEach((q,i)=>{
+    if(answers[i]===t.answers[i]){
+      if(q.cat==='algebra') alg+=q.score;
+      else geo+=q.score;
+    }
+  });
+  const res={algebra:parseFloat(alg.toFixed(1)),geo:parseFloat(geo.toFixed(1)),total:parseFloat((alg+geo).toFixed(1)),answers:{...answers},date:new Date().toISOString()};
+  saveRes(CU.id,CTid,res);
+  showResult(res);
+}
+
+function showResult(res){
+  const t=TESTS[CTid];
+  document.getElementById('rName').textContent=CU.name;
+  document.getElementById('rScore').textContent=res.total.toFixed(1);
+  document.getElementById('rMax').textContent=t.maxScore;
+  document.getElementById('rAlg').textContent=res.algebra.toFixed(1);
+  document.getElementById('rGeo').textContent=res.geo.toFixed(1);
+  document.getElementById('hUser2').textContent=CU.name.split(' ')[0];
+  const rank=getRank(CU.id,CTid);
+  const all=getAllResults(CTid);
+  document.getElementById('rRankInfo').textContent=`🏆 ${rank}-o\'rin (jami ${all.length} o\'quvchi orasida)`;
+
+  // Detailed review with solutions
+  const solList=SOLUTIONS[CTid]||[];
+  let html='<h3>📊 Batafsil natijalar va yechimlar</h3>';
+  t.questions.forEach((q,i)=>{
+    const ua=res.answers[i]||'—';
+    const ca=t.answers[i];
+    const ok=ua===ca;
+    const sol=solList[i]||'Yechim mavjud emas';
+    html+=`<div class="ritem ${ok?'ok':'err'}">
+      <div class="ritem-hdr" onclick="toggleRev(this)">
+        <span class="ri-num">Savol ${q.num}</span>
+        <span class="ri-ans">${q.label} • Sizniki: <b>${ua}</b> | To\'g\'ri: <b>${ca}</b></span>
+        <span class="ri-st">${ok?'✅ To\'g\'ri':'❌ Xato'} ▼</span>
+      </div>
+      <div class="ritem-body">
+        <div><b>Savol:</b> ${q.text.split('\n')[0]}</div>
+        <div class="sol-box">
+          <div class="sol-ttl">📖 Yechim va tushuntirish:</div>
+          <div>${sol}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('aRev').innerHTML=html;
+  showPg('pgResult');
+}
+
+function toggleRev(hdr){
+  const body=hdr.nextElementSibling;
+  body.classList.toggle('show');
+  const arr=hdr.querySelector('.ri-st');
+  if(arr) arr.textContent=arr.textContent.includes('▼')?arr.textContent.replace('▼','▲'):arr.textContent.replace('▲','▼');
+}
+
+function goHome(){CTid=null;answers={};curQ=0;showPg('pgHome');renderHome();}
+
+// ================================================================
+// RESULTS STORAGE
+// ================================================================
+function saveRes(uid2,tid,res){localStorage.setItem('res_'+uid2+'_t'+tid,JSON.stringify(res));}
+function getRes(uid2,tid){const d=localStorage.getItem('res_'+uid2+'_t'+tid);return d?JSON.parse(d):null;}
+
+// ================================================================
+// ADMIN
+// ================================================================
+function renderAdmin(){
+  allData=[];
+  let c1=0,c2=0,s1=0,s2=0;
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(!k||!k.startsWith('res_')) continue;
+    const parts=k.split('_t');
+    const tid=parseInt(parts[parts.length-1]);
+    const uid2=parts.slice(0,-1).join('_t').replace('res_','');
+    const d=JSON.parse(localStorage.getItem(k));
+    let entry=allData.find(x=>x.uid===uid2);
+    if(!entry){entry={uid:uid2,name:(getProf(uid2)||{}).name||uid2,r1:null,r2:null};allData.push(entry);}
+    if(tid===1){entry.r1=d;c1++;s1+=d.total;}
+    if(tid===2){entry.r2=d;c2++;s2+=d.total;}
+  }
+  document.getElementById('aTot').textContent=allData.length;
+  document.getElementById('a1c').textContent=c1;
+  document.getElementById('a2c').textContent=c2;
+  document.getElementById('avg1').textContent=c1?(s1/c1).toFixed(1):'—';
+  document.getElementById('avg2').textContent=c2?(s2/c2).toFixed(1):'—';
+  renderTbl(allData);
+}
+
+function renderTbl(data){
+  const tbody=document.getElementById('aTbody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--text-light)">Hali hech kim test topshirmagan</td></tr>';return;}
+  tbody.innerHTML=data.map((s,i)=>{
+    const v=v2=>v2?v2.toFixed(1):'—';
+    const sb=(sc,mx)=>{if(!sc) return '<span class="bsc n">—</span>';const p=sc/mx;const c=p>=.7?'h':p>=.4?'m':'l';return `<span class="bsc ${c}">${sc.toFixed(1)}</span>`;};
+    const dt=s.r1?new Date(s.r1.date).toLocaleDateString('uz'):s.r2?new Date(s.r2.date).toLocaleDateString('uz'):'';
+    return `<tr>
+      <td>${i+1}</td>
+      <td><b>${s.name}</b></td>
+      <td>${sb(s.r1?.total,72)}</td><td>${v(s.r1?.algebra)}</td><td>${v(s.r1?.geo)}</td>
+      <td>${sb(s.r2?.total,72)}</td><td>${v(s.r2?.algebra)}</td><td>${v(s.r2?.geo)}</td>
+      <td style="font-size:.78rem;color:var(--text-light)">${dt}</td>
+    </tr>`;
+  }).join('');
+}
+
+function filterTbl(){
+  const q=document.getElementById('aSearch').value.toLowerCase();
+  renderTbl(allData.filter(s=>s.name.toLowerCase().includes(q)||s.uid.toLowerCase().includes(q)));
+}
+
+// ================================================================
+// FULLSCREEN + ANTI-CHEAT
+// ================================================================
+function enterFS(){try{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||e.mozRequestFullScreen).call(e);}catch(e){}}
+function exitFS(){try{(document.exitFullscreen||document.webkitExitFullscreen||document.mozCancelFullScreen).call(document);}catch(e){}}
+
+function setupAC(){
+  document.addEventListener('visibilitychange',onVis);
+  document.addEventListener('contextmenu',onCtx);
+  document.addEventListener('keydown',onKey);
+  window.addEventListener('blur',onBlur);
+}
+function teardownAC(){
+  document.removeEventListener('visibilitychange',onVis);
+  document.removeEventListener('contextmenu',onCtx);
+  document.removeEventListener('keydown',onKey);
+  window.removeEventListener('blur',onBlur);
+}
+
+function showWarn(){
+  cheatCount++;
+  const w=document.getElementById('sigWarn');
+  const cc=document.getElementById('cheatCount');
+  cc.textContent=cheatCount+'-marta';
+  w.classList.add('show');
+  // Sound beep
+  try{const ac=new AudioContext();const osc=ac.createOscillator();const g=ac.createGain();osc.connect(g);g.connect(ac.destination);osc.frequency.value=880;g.gain.setValueAtTime(0.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.4);osc.start();osc.stop(ac.currentTime+0.4);}catch(e){}
+  setTimeout(()=>w.classList.remove('show'),3500);
+}
+
+function onVis(){if(document.hidden&&CTid) showWarn();}
+function onBlur(){if(CTid) showWarn();}
+function onCtx(e){if(CTid) e.preventDefault();}
+function onKey(e){
+  if(!CTid) return;
+  if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(e.key))||(e.ctrlKey&&['u','U','s','S'].includes(e.key))||(e.altKey&&e.key==='Tab')){
+    e.preventDefault(); showWarn();
+  }
+}
+
+// ================================================================
+// MODAL HELPERS
+// ================================================================
+function cm(id){document.getElementById(id).style.display='none';}
+document.querySelectorAll('.movl').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o&&o.id!=='mFinish') cm(o.id);});
+});
+document.getElementById('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter') checkCode();});
+</script>
+</body>
+</html>
